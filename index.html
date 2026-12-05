@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff5ed">
+    <title>Тестік для любімки</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #49352f;
+            --muted: #866c63;
+            --accent: #df896c;
+            --accent-dark: #a95743;
+            --accent-soft: #fff0e6;
+            --line: #f0d9cc;
+            --paper: #fffdfa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 18px;
+            background:
+                radial-gradient(circle at 12% 8%, #ffe1d1 0, transparent 28rem),
+                radial-gradient(circle at 92% 84%, #ffe9dc 0, transparent 24rem),
+                #fff8f2;
+            color: var(--ink);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body.all-green-screen {
+            background:
+                radial-gradient(circle at 12% 8%, #d9f4dc 0, transparent 28rem),
+                radial-gradient(circle at 92% 84%, #e0f6e4 0, transparent 24rem),
+                #f0fff2;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .page {
+            width: min(100%, 720px);
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 22px 4px;
+            color: var(--accent-dark);
+            font-size: 15px;
+            font-weight: 750;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--accent);
+            color: white;
+            font-size: 18px;
+        }
+
+        .card {
+            overflow: hidden;
+            border: 1px solid rgba(239, 216, 203, 0.9);
+            border-radius: 26px;
+            background: var(--paper);
+            box-shadow: 0 24px 70px rgba(112, 69, 48, 0.1);
+        }
+
+        .intro {
+            padding: clamp(28px, 7vw, 58px);
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 17px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            max-width: 580px;
+            margin-right: auto;
+            margin-bottom: 16px;
+            margin-left: auto;
+            font-size: clamp(34px, 7vw, 54px);
+            letter-spacing: -0.055em;
+            line-height: 1.06;
+        }
+
+        .intro-copy {
+            max-width: 490px;
+            margin: 0 auto 27px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.65;
+        }
+
+        .start-button,
+        .answer-button,
+        .secondary-button {
+            border: 0;
+            cursor: pointer;
+            transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+        }
+
+        .start-button {
+            min-height: 52px;
+            padding: 0 25px;
+            border-radius: 15px;
+            background: var(--accent);
+            color: white;
+            font-size: 16px;
+            font-weight: 750;
+            box-shadow: 0 8px 18px rgba(194, 105, 75, 0.22);
+        }
+
+        .start-button:hover {
+            transform: translateY(-2px);
+            background: var(--accent-dark);
+        }
+
+        .fine-print {
+            margin: 16px 0 0;
+            color: #92766b;
+            font-size: 12px;
+        }
+
+        .quiz {
+            padding: clamp(24px, 6vw, 44px);
+        }
+
+        .quiz-topline {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 9px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        progress {
+            display: block;
+            width: 100%;
+            height: 8px;
+            margin-bottom: 34px;
+            overflow: hidden;
+            border: 0;
+            border-radius: 99px;
+            background: #f4e5dc;
+        }
+
+        progress::-webkit-progress-bar {
+            border-radius: 99px;
+            background: #f4e5dc;
+        }
+
+        progress::-webkit-progress-value {
+            border-radius: 99px;
+            background: linear-gradient(90deg, #efb18f, #df876b);
+            transition: width 180ms ease;
+        }
+
+        progress::-moz-progress-bar {
+            border-radius: 99px;
+            background: linear-gradient(90deg, #efb18f, #df876b);
+        }
+
+        .category {
+            margin-bottom: 11px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .question {
+            min-height: 76px;
+            margin-bottom: 22px;
+            font-size: clamp(24px, 5vw, 33px);
+            letter-spacing: -0.035em;
+            line-height: 1.2;
+        }
+
+        .answers {
+            display: grid;
+            gap: 11px;
+        }
+
+        .answer-button {
+            width: 100%;
+            min-height: 58px;
+            padding: 14px 17px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: white;
+            color: var(--ink);
+            text-align: left;
+            line-height: 1.45;
+        }
+
+        .answer-button:hover,
+        .answer-button:focus-visible {
+            border-color: #e6aa8e;
+            background: #fff8f3;
+            outline: none;
+        }
+
+        .answer-button.selected {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: 0 0 0 2px rgba(223, 137, 108, 0.16);
+        }
+
+        .answer-button.red-selected {
+            border-color: #bf5960;
+            background: #fff0f0;
+            color: #8e3039;
+        }
+
+        .answer-button.green-selected {
+            border-color: #51946a;
+            background: #eef9f0;
+            color: #245c36;
+        }
+
+        .quiz.all-green {
+            background: #eff9f0;
+        }
+
+        .quiz.all-green .question,
+        .quiz.all-green .answer-button {
+            color: #245c36;
+        }
+
+        .quiz.all-green .answer-button {
+            border-color: #8bc49a;
+            background: #eef9f0;
+        }
+
+        .answer-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.48;
+        }
+
+        .answer-button.evading {
+            position: fixed;
+            z-index: 20;
+            width: min(320px, calc(100vw - 24px));
+            min-width: 170px;
+            box-shadow: 0 12px 35px rgba(112, 69, 48, 0.2);
+        }
+
+        .answer-button.safe-zone {
+            position: relative;
+            z-index: 21;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 14px 16px;
+            border: 1px solid #efcfbd;
+            border-radius: 14px;
+            background: #fff5ed;
+            color: #744f42;
+            font-weight: 750;
+            line-height: 1.5;
+            position: relative;
+            z-index: 21;
+        }
+
+        .feedback.red {
+            border-color: #e6a3a2;
+            background: #fff0ef;
+            color: #922f37;
+        }
+
+        .feedback.green {
+            border-color: #a7d2af;
+            background: #eff9f0;
+            color: #28623a;
+        }
+
+        .feedback-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            position: relative;
+            z-index: 21;
+        }
+
+        .effect-overlay {
+            position: fixed;
+            z-index: 50;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            padding: 24px;
+            background: rgba(255, 242, 231, 0.96);
+            text-align: center;
+        }
+
+        .effect-overlay[hidden] {
+            display: none;
+        }
+
+        .effect-overlay.crown {
+            background: radial-gradient(circle, #fff8df 0, #ffd8a6 58%, #f6a982 100%);
+        }
+
+        .effect-overlay.crown .effect-content {
+            width: 100%;
+            max-width: none;
+        }
+
+        .effect-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            justify-items: center;
+            gap: 18px;
+            max-width: 640px;
+        }
+
+        .effect-visual {
+            font-size: clamp(100px, 30vw, 260px);
+            line-height: 1;
+            filter: drop-shadow(0 18px 24px rgba(111, 63, 34, 0.24));
+        }
+
+        .crown-image {
+            display: none;
+            width: min(94vw, 1100px);
+            max-height: 78vh;
+        }
+
+        .effect-overlay.crown .crown-image {
+            display: block;
+        }
+
+        .effect-visual [hidden] {
+            display: none;
+        }
+
+        .nope-visual {
+            color: #b5313b;
+            font-size: clamp(90px, 24vw, 210px);
+            font-weight: 950;
+            letter-spacing: -0.07em;
+        }
+
+        .effect-overlay.nope .effect-visual {
+            filter: none;
+        }
+
+        .effect-message {
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(22px, 5vw, 38px);
+            font-weight: 850;
+            line-height: 1.15;
+        }
+
+        .firework {
+            position: absolute;
+            z-index: 1;
+            animation: firework-burst 1.5s ease-out both;
+            color: var(--firework-color, #e88961);
+            font-size: clamp(28px, 7vw, 68px);
+            pointer-events: none;
+        }
+
+        @keyframes firework-burst {
+            0% {
+                opacity: 0;
+                transform: scale(0.1) rotate(0deg);
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(2.4) rotate(150deg) translateY(-45px);
+            }
+        }
+
+        .quiz-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 56px;
+            margin-top: 19px;
+            position: relative;
+            z-index: 21;
+        }
+
+        .secondary-button {
+            padding: 10px 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .secondary-button:hover {
+            color: var(--accent-dark);
+        }
+
+        .keyboard-hint {
+            color: #a38578;
+            font-size: 12px;
+        }
+
+        .result {
+            padding: clamp(25px, 6vw, 44px);
+        }
+
+        .result-heading {
+            margin-bottom: 7px;
+            font-size: clamp(30px, 6vw, 42px);
+            letter-spacing: -0.05em;
+        }
+
+        .result-summary {
+            margin-bottom: 24px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .result-actions .start-button {
+            min-height: 46px;
+            font-size: 14px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .card {
+                border-radius: 21px;
+            }
+
+            .intro-copy {
+                font-size: 15px;
+            }
+
+            .question {
+                min-height: auto;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">♥</span> Серденько</div>
+
+        <section class="card intro" id="intro">
+            <p class="eyebrow">Тест на стосунки</p>
+            <h1>Тестік для любімки</h1>
+            <p class="intro-copy">
+                11 питань, дивні варіанти й трошки драми. Тицяй відповідь, дивись на реакцію,
+                а далі переходь кнопкою — ніяких автоперекидань.
+            </p>
+            <button class="start-button" id="start-button" type="button">Погнали тест <span aria-hidden="true">→</span></button>
+            <p class="fine-print">Це не діагноз і не вирок стосункам. Відповідай чесно й поважай свої межі.</p>
+        </section>
+
+        <section class="card quiz" id="quiz" aria-live="polite" hidden>
+            <div class="quiz-topline">
+                <span id="question-count">Питання 1 з 11</span>
+                <span id="progress-count">Пройдено: 0 / 11</span>
+            </div>
+            <progress id="progress-bar" max="11" value="0" aria-label="Прогрес тесту"></progress>
+            <h2 class="question" id="question-text"></h2>
+            <div class="answers" id="answers"></div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+            <div class="feedback-actions" id="offer-actions" hidden>
+                <button class="start-button" id="finish-early" type="button">Завершити тест</button>
+                <button class="secondary-button" id="keep-going" type="button">Нє, продовжую</button>
+            </div>
+            <div class="quiz-footer">
+                <button class="secondary-button" id="back-button" type="button" hidden>← Назад</button>
+                <span class="keyboard-hint">Обери варіант і дочекайся реакції</span>
+                <button class="start-button" id="next-button" type="button" hidden>Перейти до наступного питання →</button>
+            </div>
+        </section>
+
+        <section class="card result" id="result" aria-live="polite" hidden>
+            <p class="eyebrow">Фініш</p>
+            <h2 class="result-heading" id="result-heading"></h2>
+            <p class="result-summary" id="result-summary"></p>
+            <div class="result-actions">
+                <button class="start-button" id="restart-button" type="button">Ще разок</button>
+            </div>
+        </section>
+    </main>
+    <div class="effect-overlay" id="effect-overlay" role="dialog" aria-modal="true" aria-label="Ефект відповіді" hidden>
+        <div class="effect-burst" id="effect-burst" aria-hidden="true"></div>
+        <div class="effect-content">
+            <div class="effect-visual" id="effect-visual" aria-hidden="true">
+                <svg class="crown-image" id="crown-image" viewBox="0 0 640 440" role="img" aria-label="Корона королеви">
+                    <defs>
+                        <linearGradient id="gold" x1="0" x2="0.8" y1="0" y2="1">
+                            <stop offset="0" stop-color="#fff3a6"/>
+                            <stop offset="0.48" stop-color="#f6c642"/>
+                            <stop offset="1" stop-color="#c88119"/>
+                        </linearGradient>
+                        <linearGradient id="ruby" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0" stop-color="#ff9aa6"/>
+                            <stop offset="1" stop-color="#a91645"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M92 302 50 105l145 110L320 35l125 180L590 105l-42 197-36 61H128z" fill="url(#gold)" stroke="#9e6417" stroke-width="14" stroke-linejoin="round"/>
+                    <path d="M128 302h384l-27 75H155z" fill="#e6ad2e" stroke="#9e6417" stroke-width="12" stroke-linejoin="round"/>
+                    <path d="M92 302h456" fill="none" stroke="#fff1a0" stroke-width="12"/>
+                    <circle cx="50" cy="105" r="22" fill="#fff1a0" stroke="#9e6417" stroke-width="8"/>
+                    <circle cx="320" cy="35" r="25" fill="#fff1a0" stroke="#9e6417" stroke-width="8"/>
+                    <circle cx="590" cy="105" r="22" fill="#fff1a0" stroke="#9e6417" stroke-width="8"/>
+                    <path d="M320 163c-34 0-58 24-58 52 0 37 58 76 58 76s58-39 58-76c0-28-24-52-58-52z" fill="url(#ruby)" stroke="#8f163c" stroke-width="8"/>
+                    <circle cx="190" cy="271" r="21" fill="#b9f4f4" stroke="#438b9e" stroke-width="7"/>
+                    <circle cx="450" cy="271" r="21" fill="#d9b8ff" stroke="#7652a0" stroke-width="7"/>
+                    <path d="M205 348h230" stroke="#fff1a0" stroke-width="10" stroke-linecap="round"/>
+                </svg>
+                <span class="nope-visual" id="nope-visual" hidden>НЄТ!</span>
+            </div>
+            <p class="effect-message" id="effect-message" hidden></p>
+            <button class="start-button" id="effect-next" type="button" hidden>Перейти до наступного питання →</button>
+            <button class="secondary-button" id="effect-dismiss" type="button" hidden>Повернутись до тесту</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                text: "Скока раз в день має буть секс",
+                answers: [
+                    { id: "a", text: "Разок", disabled: true },
+                    { id: "b", text: "секс должен буть па любві", feedback: "РЕДФЛЕГ", tone: "red" },
+                    { id: "c", text: "як заслужив (0 раз)", evade: true },
+                    { id: "d", text: "стока скока видєржит пісюн і піся", feedback: "грінфлег", tone: "green", highlight: "green", next: true }
+                ]
+            },
+            {
+                text: "Скока раз нада слухать шо я кажу і з якого раза соглашатись",
+                answers: [
+                    { id: "a", text: "з другого", feedback: "пачті" },
+                    { id: "b", text: "не слухать вапше", feedback: "за што ти так((" },
+                    { id: "c", text: "не зайобуй", feedback: "Пропоную завершити тест.", action: "offer-end" },
+                    { id: "d", text: "мілорд, слухаю і соглашаюсь з першого", next: true, effect: "crown" }
+                ]
+            },
+            {
+                text: "У нас крєдіт на 100 тисяч, хто його виплачує",
+                answers: [
+                    { id: "a", text: "Лєра, хто ж ше", tone: "red", highlight: "red" },
+                    { id: "b", text: "Любімий котік сонечко бусічка, по вазможності", feedback: "нажаль, правильно(", tone: "green", highlight: "green", next: true },
+                    { id: "c", text: "ну я", feedback: "теж нажаль правильно", tone: "green", highlight: "green", next: true },
+                    { id: "d", text: "в", feedback: "теж, нажаль, правильно(", tone: "green", highlight: "green", next: true }
+                ]
+            },
+            {
+                text: "Кого ти хочеш?",
+                answers: [
+                    { id: "a", text: "мальчік", evade: true },
+                    { id: "b", text: "дєвочка", evade: true },
+                    { id: "c", text: "а", evade: true },
+                    { id: "d", text: "в", evade: true },
+                    { id: "e", text: "мене канєшно))0)0)0", next: true, tone: "green", highlight: "green" }
+                ]
+            },
+            {
+                text: "Можна лі простіть мені то шо я не помню дати важні?",
+                answers: [
+                    { id: "a", text: "да, канєшно", feedback: "можна, но ще трішки подумай" },
+                    { id: "b", text: "ну впринципі да, чо нєт", feedback: "бліже но нєт" },
+                    { id: "c", text: "ну да", afterText: "невірно", highlight: "red" },
+                    { id: "d", text: "сомнітєльно, но окей", feedback: "ну да, бо нада помогать мені учіца, бо я і сам хочу", tone: "green", highlight: "green", next: true }
+                ]
+            },
+            {
+                text: "Я аб'юзєр?",
+                answers: [
+                    { id: "a", text: "да", afterText: "невірно", highlight: "red" },
+                    { id: "b", text: "так", afterText: "невірно", highlight: "red" },
+                    { id: "c", text: "yes", afterText: "невірно", highlight: "red" },
+                    { id: "d", text: "NO", afterText: "правільно", tone: "green", highlight: "green", next: true }
+                ]
+            },
+            {
+                text: "Калібр ак-74",
+                answers: [
+                    { id: "a", text: "5.56мм", action: "open-video" },
+                    { id: "b", text: "7.62мм", afterText: "майже, але це не АКМ" },
+                    { id: "c", text: "5.45мм", next: true, effect: "fireworks" },
+                    { id: "d", text: "6.68мм", afterText: "нема такого, боже, лєр, ну нє гані, жена офіцера" }
+                ]
+            },
+            {
+                text: "З якої зброї ти стріляла?",
+                answers: [
+                    { id: "a", text: "AR15 DanielDefence", action: "all-green", next: true, tone: "green", highlight: "green" },
+                    { id: "b", text: "Танк", afterText: "ну нє гані, кіць" },
+                    { id: "c", text: "попа (пєріодічєскі)" },
+                    { id: "d", text: "з моєї піськи", feedback: "забавно, в целом да, но нєт", tone: "green", highlight: "green" }
+                ]
+            },
+            {
+                text: "Яке ім'я МИ виберем дитині",
+                answers: [
+                    { id: "a", text: "таке як обидва хочуть", feedback: "канєшно, хіба в нас все так просто?", evade: true },
+                    { id: "b", text: "зійдемось на якомусь компромісі", feedback: "может бить", evade: true },
+                    { id: "c", text: "для дівчинки хлопчяче, для хлопчика дівчаче", feedback: "забавно, но нєт", evade: true },
+                    { id: "d", text: "як любімка скаже", next: true, tone: "green", highlight: "green" }
+                ]
+            },
+            {
+                multi: true,
+                text: "Норма куні в дєнь (2 відповіді)",
+                answers: [
+                    { id: "a", text: "0 раз", action: "nope" },
+                    { id: "b", text: "скока Нікіта скаже", afterText: "да, но ше одна відповідь" },
+                    { id: "c", text: "як карта ляже", afterText: "ну нє гані" },
+                    { id: "d", text: "100 раз", feedback: "а піся не згоріт?", tone: "green", highlight: "green" }
+                ]
+            },
+            {
+                text: "Прастіть Нікіту за всє касякі?",
+                answers: [
+                    { id: "a", text: "канєшно нєт", feedback: "ну ти шо киць?" },
+                    { id: "b", text: "сомнітєльно но окєй", feedback: "ну може все такі да?" },
+                    { id: "c", text: "ну, нєт", feedback: "прасті пеже" },
+                    { id: "d", text: "да котік)", finish: true }
+                ]
+            }
+        ];
+
+        const intro = document.getElementById("intro");
+        const quiz = document.getElementById("quiz");
+        const result = document.getElementById("result");
+        const questionCount = document.getElementById("question-count");
+        const progressCount = document.getElementById("progress-count");
+        const progressBar = document.getElementById("progress-bar");
+        const questionText = document.getElementById("question-text");
+        const answersContainer = document.getElementById("answers");
+        const feedback = document.getElementById("feedback");
+        const offerActions = document.getElementById("offer-actions");
+        const backButton = document.getElementById("back-button");
+        const nextButton = document.getElementById("next-button");
+        const effectOverlay = document.getElementById("effect-overlay");
+        const effectBurst = document.getElementById("effect-burst");
+        const effectVisual = document.getElementById("effect-visual");
+        const nopeVisual = document.getElementById("nope-visual");
+        const effectMessage = document.getElementById("effect-message");
+        const effectNext = document.getElementById("effect-next");
+        const effectDismiss = document.getElementById("effect-dismiss");
+        const resultHeading = document.getElementById("result-heading");
+        const resultSummary = document.getElementById("result-summary");
+        const selectedOptions = questions.map(function () { return []; });
+        const revealedTexts = questions.map(function () { return []; });
+        const feedbackMessages = Array(questions.length).fill("");
+        const feedbackTones = Array(questions.length).fill("");
+        const continueAllowed = Array(questions.length).fill(false);
+        let currentIndex = 0;
+        let offerEnd = false;
+
+        document.getElementById("start-button").addEventListener("click", startQuiz);
+        document.getElementById("restart-button").addEventListener("click", startQuiz);
+        document.getElementById("finish-early").addEventListener("click", function () {
+            finishQuiz(true);
+        });
+        document.getElementById("keep-going").addEventListener("click", function () {
+            offerEnd = false;
+            selectedOptions[currentIndex] = [];
+            feedbackMessages[currentIndex] = "";
+            continueAllowed[currentIndex] = false;
+            renderQuestion();
+        });
+        nextButton.addEventListener("click", advanceQuestion);
+        effectNext.addEventListener("click", function () {
+            effectOverlay.hidden = true;
+            advanceQuestion();
+        });
+        effectDismiss.addEventListener("click", function () {
+            effectOverlay.hidden = true;
+            const nextAnswer = answersContainer.querySelector('[data-option-id="b"]');
+            if (nextAnswer) nextAnswer.focus();
+        });
+        backButton.addEventListener("click", function () {
+            if (currentIndex > 0) {
+                currentIndex -= 1;
+                offerEnd = false;
+                effectOverlay.hidden = true;
+                renderQuestion();
+            }
+        });
+
+        function startQuiz() {
+            currentIndex = 0;
+            offerEnd = false;
+            selectedOptions.forEach(function (selection) { selection.length = 0; });
+            revealedTexts.forEach(function (revealed) { revealed.length = 0; });
+            feedbackMessages.fill("");
+            feedbackTones.fill("");
+            continueAllowed.fill(false);
+            effectOverlay.hidden = true;
+            intro.hidden = true;
+            result.hidden = true;
+            quiz.hidden = false;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const question = questions[currentIndex];
+            questionCount.textContent = "Питання " + (currentIndex + 1) + " з " + questions.length;
+            progressCount.textContent = "Пройдено: " + currentIndex + " / " + questions.length;
+            progressBar.max = questions.length;
+            progressBar.value = currentIndex;
+            questionText.textContent = question.text;
+            feedback.textContent = feedbackMessages[currentIndex];
+            feedback.className = "feedback" + (feedbackTones[currentIndex] ? " " + feedbackTones[currentIndex] : "");
+            feedback.hidden = !feedbackMessages[currentIndex];
+            offerActions.hidden = !offerEnd || currentIndex !== 1;
+            nextButton.hidden = !continueAllowed[currentIndex];
+            backButton.hidden = currentIndex === 0;
+            const allGreen = selectedOptions[currentIndex].some(function (index) {
+                return question.answers[index].action === "all-green";
+            });
+            quiz.classList.toggle("all-green", allGreen);
+            document.body.classList.toggle("all-green-screen", allGreen);
+            answersContainer.replaceChildren();
+
+            question.answers.forEach(function (option, optionIndex) {
+                const button = document.createElement("button");
+                const selected = selectedOptions[currentIndex].indexOf(optionIndex) !== -1;
+                const revealed = revealedTexts[currentIndex].indexOf(optionIndex) !== -1;
+                button.type = "button";
+                button.className = "answer-button";
+                button.dataset.optionId = option.id;
+                button.textContent = (selected || revealed) && option.afterText ? option.afterText : option.text;
+                button.setAttribute("aria-pressed", String(selected));
+                if (question.answers.some(function (answer) { return answer.evade; }) && !option.evade) {
+                    button.classList.add("safe-zone");
+                }
+                if (selected) {
+                    button.classList.add("selected");
+                    const highlight = option.highlight || option.tone;
+                    if (highlight) button.classList.add(highlight + "-selected");
+                }
+                if (option.disabled) {
+                    button.disabled = true;
+                }
+                if (option.evade) {
+                    makeButtonEvade(button);
+                } else if (!option.disabled) {
+                    button.addEventListener("click", function () {
+                        chooseAnswer(option, optionIndex);
+                    });
+                }
+                answersContainer.appendChild(button);
+                if (option.evade) moveButton(button);
+            });
+        }
+
+        function chooseAnswer(option, optionIndex) {
+            const question = questions[currentIndex];
+            offerEnd = false;
+
+            if (question.multi) {
+                if (option.action === "nope") {
+                    selectedOptions[currentIndex] = [];
+                    continueAllowed[currentIndex] = false;
+                    feedbackMessages[currentIndex] = "";
+                    feedbackTones[currentIndex] = "";
+                    renderQuestion();
+                    showEffect("nope", "", false);
+                    return;
+                }
+
+                if (option.id === "c") {
+                    revealedTexts[currentIndex].push(optionIndex);
+                    feedbackMessages[currentIndex] = "";
+                    feedbackTones[currentIndex] = "";
+                    renderQuestion();
+                    return;
+                }
+
+                if (option.afterText && revealedTexts[currentIndex].indexOf(optionIndex) === -1) {
+                    revealedTexts[currentIndex].push(optionIndex);
+                }
+                const selection = selectedOptions[currentIndex];
+                const selectedIndex = selection.indexOf(optionIndex);
+                if (selectedIndex === -1) {
+                    selection.push(optionIndex);
+                } else {
+                    selection.splice(selectedIndex, 1);
+                }
+
+                const selectedIds = selection.map(function (index) {
+                    return question.answers[index].id;
+                });
+                continueAllowed[currentIndex] = selectedIds.indexOf("b") !== -1 && selectedIds.indexOf("d") !== -1;
+                feedbackMessages[currentIndex] = option.feedback || "";
+                feedbackTones[currentIndex] = option.tone || "";
+                renderQuestion();
+                return;
+            }
+
+            if (option.afterText && revealedTexts[currentIndex].indexOf(optionIndex) === -1) {
+                revealedTexts[currentIndex].push(optionIndex);
+            }
+            selectedOptions[currentIndex] = [optionIndex];
+            feedbackMessages[currentIndex] = option.feedback || "";
+            feedbackTones[currentIndex] = option.tone || "";
+            continueAllowed[currentIndex] = Boolean(option.next);
+            if (option.action === "offer-end") offerEnd = true;
+
+            if (option.action === "open-video") {
+                window.open("https://www.youtube.com/watch?v=tgyxm15nHmI", "_blank", "noopener,noreferrer");
+            }
+
+            renderQuestion();
+
+            if (option.effect === "crown") {
+                nextButton.hidden = true;
+                showEffect("crown", "", true);
+            } else if (option.effect === "fireworks") {
+                nextButton.hidden = true;
+                showEffect("fireworks", "", true);
+            }
+
+            if (option.finish) finishQuiz(false);
+        }
+
+        function makeButtonEvade(button) {
+            button.classList.add("evading");
+            button.addEventListener("pointerenter", function () {
+                moveButton(button);
+            });
+            button.addEventListener("pointerdown", function (event) {
+                event.preventDefault();
+                moveButton(button);
+            });
+            button.addEventListener("focus", function () {
+                moveButton(button);
+            });
+            button.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                moveButton(button);
+            });
+        }
+
+        function moveButton(button) {
+            const bounds = button.getBoundingClientRect();
+            const padding = 12;
+            const maxX = Math.max(padding, window.innerWidth - bounds.width - padding);
+            const maxY = Math.max(padding, window.innerHeight - bounds.height - padding);
+            button.style.left = (padding + Math.random() * Math.max(0, maxX - padding)) + "px";
+            button.style.top = (padding + Math.random() * Math.max(0, maxY - padding)) + "px";
+        }
+
+        function showEffect(type, message, canContinue) {
+            effectOverlay.className = "effect-overlay " + type;
+            nopeVisual.hidden = type !== "nope";
+            effectMessage.textContent = message;
+            effectMessage.hidden = !message;
+            effectBurst.replaceChildren();
+            effectNext.hidden = !canContinue;
+            effectDismiss.hidden = canContinue;
+            effectOverlay.hidden = false;
+
+            if (type === "fireworks") {
+                const colors = ["#e77852", "#f4bd58", "#db7f94", "#8dbb9c", "#e89bc0"];
+                for (let index = 0; index < 32; index += 1) {
+                    const spark = document.createElement("span");
+                    spark.className = "firework";
+                    spark.textContent = index % 2 ? "✦" : "✧";
+                    spark.style.left = Math.random() * 96 + "%";
+                    spark.style.top = Math.random() * 86 + "%";
+                    spark.style.setProperty("--firework-color", colors[index % colors.length]);
+                    spark.style.animationDelay = Math.random() * 0.45 + "s";
+                    effectBurst.appendChild(spark);
+                }
+            }
+
+            if (canContinue) effectNext.focus();
+            else effectDismiss.focus();
+        }
+
+        function advanceQuestion() {
+            if (!continueAllowed[currentIndex]) return;
+            effectOverlay.hidden = true;
+            offerEnd = false;
+            if (currentIndex === questions.length - 1) {
+                finishQuiz(false);
+                return;
+            }
+            currentIndex += 1;
+            renderQuestion();
+        }
+
+        function finishQuiz(early) {
+            effectOverlay.hidden = true;
+            quiz.hidden = true;
+            result.hidden = false;
+            resultHeading.textContent = early ? "Тест завершено" : "Тест пройдено";
+            resultSummary.textContent = "";
+        }
+    </script>
+</body>
+</html>
