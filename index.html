@@ -278,6 +278,7 @@
             width: min(320px, calc(100vw - 24px));
             min-width: 170px;
             box-shadow: 0 12px 35px rgba(112, 69, 48, 0.2);
+            touch-action: none;
         }
 
         .answer-button.safe-zone {
@@ -892,13 +893,18 @@
 
         function makeButtonEvade(button) {
             button.classList.add("evading");
-            button.addEventListener("pointerenter", function () {
-                moveButton(button);
+            button.addEventListener("pointerenter", function (event) {
+                if (event.pointerType !== "touch") moveButton(button);
             });
             button.addEventListener("pointerdown", function (event) {
+                if (event.pointerType === "touch") return;
                 event.preventDefault();
                 moveButton(button);
             });
+            button.addEventListener("touchstart", function (event) {
+                event.preventDefault();
+                moveButton(button);
+            }, { passive: false });
             button.addEventListener("focus", function () {
                 moveButton(button);
             });
@@ -912,10 +918,15 @@
         function moveButton(button) {
             const bounds = button.getBoundingClientRect();
             const padding = 12;
-            const maxX = Math.max(padding, window.innerWidth - bounds.width - padding);
-            const maxY = Math.max(padding, window.innerHeight - bounds.height - padding);
-            button.style.left = (padding + Math.random() * Math.max(0, maxX - padding)) + "px";
-            button.style.top = (padding + Math.random() * Math.max(0, maxY - padding)) + "px";
+            const viewport = window.visualViewport;
+            const viewportLeft = viewport ? viewport.offsetLeft : 0;
+            const viewportTop = viewport ? viewport.offsetTop : 0;
+            const viewportWidth = viewport ? viewport.width : document.documentElement.clientWidth;
+            const viewportHeight = viewport ? viewport.height : window.innerHeight;
+            const maxX = Math.max(padding, viewportWidth - bounds.width - padding);
+            const maxY = Math.max(padding, viewportHeight - bounds.height - padding);
+            button.style.left = (viewportLeft + padding + Math.random() * Math.max(0, maxX - padding)) + "px";
+            button.style.top = (viewportTop + padding + Math.random() * Math.max(0, maxY - padding)) + "px";
         }
 
         function showEffect(type, message, canContinue) {
